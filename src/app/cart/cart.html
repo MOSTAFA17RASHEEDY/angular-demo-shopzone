@@ -1,0 +1,123 @@
+<!-- PAGE HEADER -->
+<div class="cart-header">
+  <div class="cart-header-inner">
+    <div>
+      <p class="cart-eyebrow">Your Shopping</p>
+      <h1 class="cart-title">Cart <span>{{ cartService.totalCount() }}</span></h1>
+    </div>
+    <button routerLink="/products" class="btn-continue">
+      <i class="bi bi-arrow-left"></i> Continue Shopping
+    </button>
+  </div>
+</div>
+
+<!-- EMPTY STATE -->
+@if (items.length === 0) {
+  <div class="empty-cart">
+    <i class="bi bi-cart-x"></i>
+    <h3>Your cart is empty</h3>
+    <p>Looks like you haven't added anything yet.</p>
+    <button routerLink="/products" class="btn-shop-now">
+      <i class="bi bi-bag"></i> Shop Now
+    </button>
+  </div>
+}
+
+<!-- CART CONTENT -->
+@if (items.length > 0) {
+  <div class="cart-layout">
+
+    <!-- LEFT — Items list -->
+    <div class="cart-items-col">
+
+      <div class="items-header">
+        <span>{{ items.length }} item{{ items.length !== 1 ? 's' : '' }} in your cart</span>
+        <button class="btn-clear" (click)="clearAll()">
+          <i class="bi bi-trash3"></i> Clear all
+        </button>
+      </div>
+
+      @for (item of items; track item.product.productId) {
+        <div class="cart-item-row">
+
+          <!-- Image -->
+          <div class="item-img" [routerLink]="['/products', item.product.productId]">
+            <img [src]="item.product.productImgUrl" [alt]="item.product.productName" />
+          </div>
+
+          <!-- Info -->
+          <div class="item-info">
+            <div class="item-name"
+                 [routerLink]="['/products', item.product.productId]">
+              {{ item.product.productName }}
+            </div>
+            <div class="item-unit-price">${{ item.product.productPrice }} each</div>
+          </div>
+
+          <!-- Quantity Controls -->
+          <div class="qty-controls">
+            <button class="qty-btn" (click)="decrease(item)">
+              <i class="bi bi-dash"></i>
+            </button>
+            <span class="qty-value">{{ item.quantity }}</span>
+            <button class="qty-btn" (click)="increase(item)">
+              <i class="bi bi-plus"></i>
+            </button>
+          </div>
+
+          <!-- Row total -->
+          <div class="item-total">${{ getItemTotal(item) }}</div>
+
+          <!-- Remove -->
+          <button class="btn-remove" (click)="remove(item)" title="Remove">
+            <i class="bi bi-x-lg"></i>
+          </button>
+
+        </div>
+      }
+    </div>
+
+    <!-- RIGHT — Order Summary -->
+    <div class="summary-col">
+      <div class="summary-card">
+        <h2 class="summary-title">Order Summary</h2>
+
+        <div class="summary-lines">
+          @for (item of items; track item.product.productId) {
+            <div class="summary-line">
+              <span class="s-name">{{ item.product.productName }} × {{ item.quantity }}</span>
+              <span class="s-val">${{ getItemTotal(item) }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>${{ cartService.totalPrice() }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span class="free-tag">Free</span>
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <span>${{ cartService.totalPrice() }}</span>
+        </div>
+
+        <button class="btn-checkout">
+          <i class="bi bi-lock"></i> Checkout
+        </button>
+
+        <button routerLink="/products" class="btn-keep-shopping">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+
+  </div>
+}

@@ -1,0 +1,25 @@
+<nav class="navbar-custom">
+
+  <!-- routerLink = Angular's version of href — no page reload -->
+  <div class="navbar-brand-text" routerLink="/">Shop<span>Zone</span></div>
+
+  <div class="nav-links">
+    <!-- routerLinkActive = adds the CSS class when this route is active -->
+    <a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Products</a>
+    <a routerLink="/cart"     routerLinkActive="active">Cart</a>
+  </div>
+
+  <div class="nav-actions">
+    <button class="nav-icon-btn" title="Search"><i class="bi bi-search"></i></button>
+    <button class="nav-icon-btn" title="Wishlist"><i class="bi bi-heart"></i></button>
+
+    <!-- Cart button navigates to /cart -->
+    <button class="nav-icon-btn" routerLink="/cart" title="Cart">
+      <i class="bi bi-bag"></i>
+      @if (cartCount > 0) {
+        <span class="cart-badge">{{ cartCount }}</span>
+      }
+    </button>
+  </div>
+
+</nav>

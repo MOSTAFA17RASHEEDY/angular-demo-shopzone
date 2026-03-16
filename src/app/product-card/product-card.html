@@ -1,0 +1,53 @@
+<div class="product-card" (click)="onViewDetails()">
+
+  <div class="card-img-wrap">
+    <img [src]="product.productImgUrl" [alt]="product.productName" loading="lazy" />
+
+    @if (productModel.isOutOfStock()) {
+      <span class="out-of-stock-badge">Out of stock</span>
+    }
+    @if (productModel.isLowStock()) {
+      <span class="low-stock-badge">Only {{ product.productQuantity }} left</span>
+    }
+    @if (inCart) {
+      <span class="in-cart-badge"><i class="bi bi-check-lg"></i> In Cart</span>
+    }
+
+    <button class="wishlist-btn" title="Wishlist" (click)="$event.stopPropagation()">
+      <i class="bi bi-heart"></i>
+    </button>
+  </div>
+
+  <div class="card-body-custom">
+    <div class="card-category">{{ getCategoryName() }}</div>
+    <div class="card-title" [title]="product.productName">{{ product.productName }}</div>
+
+    @switch (true) {
+      @case (productModel.isOutOfStock()) {
+        <div class="stock-info out">Unavailable</div>
+      }
+      @case (productModel.isLowStock()) {
+        <div class="stock-info low">Hurry — only {{ product.productQuantity }} left!</div>
+      }
+      @default {
+        <div class="stock-info">In stock</div>
+      }
+    }
+
+    <div class="card-footer-row">
+      <div class="card-price"><sup>$</sup>{{ product.productPrice }}</div>
+
+      <!-- stopPropagation prevents the card click (viewDetails) from also firing -->
+      <button
+        class="add-btn"
+        [class.added]="inCart"
+        [disabled]="productModel.isOutOfStock()"
+        (click)="$event.stopPropagation(); onAddToCart()"
+        [title]="productModel.isOutOfStock() ? 'Out of stock' : inCart ? 'Add more' : 'Add to cart'"
+      >
+        <i class="bi" [class.bi-plus-lg]="!inCart" [class.bi-cart-check]="inCart"></i>
+      </button>
+    </div>
+  </div>
+
+</div>

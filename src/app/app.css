@@ -1,0 +1,9 @@
+footer {
+  background: var(--brand);
+  color: #555;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: .8rem;
+  margin-top: 3rem;
+}
+footer span { color: var(--accent); }

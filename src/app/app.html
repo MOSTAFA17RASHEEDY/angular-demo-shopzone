@@ -1,0 +1,10 @@
+<!-- Shell — navbar stays, <router-outlet> swaps the page -->
+<app-navbar [cartCount]="cartService.totalCount()" />
+
+<!-- router-outlet = the slot where the current route renders -->
+<router-outlet />
+
+<footer>
+  © 2025 <span>ShopZone</span> — Built with Angular v21 &amp; Bootstrap
+  &nbsp;|&nbsp; Day 02 Demo
+</footer>

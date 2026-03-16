@@ -1,0 +1,19 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+  --brand:       #0a0a0a;
+  --accent:      #ff4d00;
+  --accent-soft: #fff0eb;
+  --surface:     #f7f7f5;
+  --card-bg:     #ffffff;
+  --muted:       #888;
+  --radius:      14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--surface);
+  color: var(--brand);
+  min-height: 100vh;
+}

@@ -1,0 +1,128 @@
+@if (product && productModel) {
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb-bar">
+    <span routerLink="/" class="bc-link">Home</span>
+    <i class="bi bi-chevron-right"></i>
+    <span routerLink="/products" class="bc-link">Products</span>
+    <i class="bi bi-chevron-right"></i>
+    <span class="bc-current">{{ product.productName }}</span>
+  </div>
+
+  <!-- MAIN DETAIL SECTION -->
+  <div class="detail-wrapper">
+
+    <!-- LEFT — Product Image -->
+    <div class="detail-img-panel">
+      <div class="detail-img-wrap">
+        <img [src]="product.productImgUrl" [alt]="product.productName" />
+
+        @if (productModel.isOutOfStock()) {
+          <span class="badge-out">Out of stock</span>
+        }
+        @if (productModel.isLowStock()) {
+          <span class="badge-low">Only {{ product.productQuantity }} left</span>
+        }
+      </div>
+    </div>
+
+    <!-- RIGHT — Product Info -->
+    <div class="detail-info-panel">
+
+      <div class="detail-category">{{ getCategoryName() }}</div>
+      <h1 class="detail-title">{{ product.productName }}</h1>
+
+      <!-- Stock status -->
+      @switch (true) {
+        @case (productModel.isOutOfStock()) {
+          <div class="stock-pill out"><i class="bi bi-x-circle"></i> Out of Stock</div>
+        }
+        @case (productModel.isLowStock()) {
+          <div class="stock-pill low"><i class="bi bi-exclamation-circle"></i> Only {{ product.productQuantity }} left</div>
+        }
+        @default {
+          <div class="stock-pill in"><i class="bi bi-check-circle"></i> In Stock</div>
+        }
+      }
+
+      <div class="detail-price"><sup>$</sup>{{ product.productPrice }}</div>
+
+      <p class="detail-description">{{ product.productDetails }}</p>
+
+      <div class="detail-meta">
+        <div class="meta-item">
+          <span class="meta-label">Product ID</span>
+          <span class="meta-value">#{{ product.productId }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Category</span>
+          <span class="meta-value">{{ getCategoryName() }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Available Stock</span>
+          <span class="meta-value">{{ product.productQuantity }} units</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="detail-actions">
+        <button
+          class="btn-add-cart"
+          [disabled]="productModel.isOutOfStock()"
+          (click)="onAddToCart()"
+        >
+          @if (cartService.isInCart(product.productId)) {
+            <i class="bi bi-cart-check"></i> Add More to Cart
+          } @else {
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          }
+        </button>
+
+        <button class="btn-view-cart" routerLink="/cart">
+          <i class="bi bi-bag"></i> View Cart
+          @if (cartService.totalCount() > 0) {
+            <span class="cart-count-chip">{{ cartService.totalCount() }}</span>
+          }
+        </button>
+      </div>
+
+      <!-- Back -->
+      <button class="btn-back" (click)="goBack()">
+        <i class="bi bi-arrow-left"></i> Back to Products
+      </button>
+
+    </div>
+  </div>
+
+  <!-- RELATED PRODUCTS -->
+  @if (relatedProducts.length > 0) {
+    <div class="related-section">
+      <h2 class="related-title">Related Products</h2>
+      <div class="related-grid">
+        @for (p of relatedProducts; track p.productId) {
+          <div class="related-card" [routerLink]="['/products', p.productId]">
+            <div class="related-img">
+              <img [src]="p.productImgUrl" [alt]="p.productName" />
+            </div>
+            <div class="related-info">
+              <div class="related-name">{{ p.productName }}</div>
+              <div class="related-price">${{ p.productPrice }}</div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+} @else {
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading product...</p>
+  </div>
+}
+
+<!-- TOAST -->
+<div class="toast-custom" [class.show]="showToast">
+  <i class="bi bi-check-circle-fill"></i>
+  <span>{{ toastMessage }}</span>
+</div>

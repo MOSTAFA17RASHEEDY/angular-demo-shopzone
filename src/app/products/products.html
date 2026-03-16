@@ -1,0 +1,61 @@
+<!-- HERO -->
+<div class="hero-strip">
+  <p class="hero-eyebrow">New Arrivals 2025</p>
+  <h1 class="hero-title">The Best Tech,<br />Curated for <span>You.</span></h1>
+  <p class="hero-sub">Browse our latest collection of smartphones &amp; accessories.</p>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="search-wrap">
+    <i class="bi bi-search"></i>
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search products..."
+      [(ngModel)]="searchText"
+      (ngModelChange)="onSearchChange()"
+    />
+  </div>
+
+  @for (cat of categories; track cat.id) {
+    <button
+      class="filter-btn"
+      [class.active]="activeCategoryId === cat.id"
+      (click)="setCategory(cat.id)"
+    >
+      {{ cat.label }}
+    </button>
+  }
+
+  <span class="result-count">
+    <strong>{{ filteredProducts.length }}</strong>
+    {{ filteredProducts.length === 1 ? 'product' : 'products' }}
+  </span>
+</div>
+
+<!-- GRID -->
+<div class="products-grid">
+  @for (product of filteredProducts; track product.productId) {
+    <app-product-card
+      [product]="product"
+      [inCart]="isInCart(product.productId)"
+      (addToCart)="onAddToCart($event)"
+      (viewDetails)="goToDetails($event)"
+    />
+  }
+
+  @if (filteredProducts.length === 0) {
+    <div class="empty-state">
+      <i class="bi bi-search"></i>
+      <h4>No products found</h4>
+      <p>Try a different search or category.</p>
+    </div>
+  }
+</div>
+
+<!-- TOAST -->
+<div class="toast-custom" [class.show]="showToast">
+  <i class="bi bi-check-circle-fill"></i>
+  <span>{{ toastMessage }}</span>
+</div>
